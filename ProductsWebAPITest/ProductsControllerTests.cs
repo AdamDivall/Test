@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Web.Http.Results;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -37,7 +37,15 @@ namespace ProductsApp.Tests.Controllers
         public void Constructor_WithNullService_ThrowsArgumentNullException()
         {
             // Act & Assert
-            Assert.ThrowsException<ArgumentNullException>(() => new ProductsController(null));
+            try
+            {
+                new ProductsController(null);
+                Assert.Fail("Expected ArgumentNullException was not thrown.");
+            }
+            catch (ArgumentNullException)
+            {
+                // Test passes
+            }
         }
         #endregion
 
